@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Webpage title --> 
+<title>Collection Catalogue</title>
+
+<!-- This links the CSS file to the Html File -->
+<link rel="stylesheet" href="Style.css">
+
+
+
+<!--Hides the pages except login when opening website -->
+<style> 
+#cataloguePage { display: none; }
+#mountsPage { display: none; }
+#infoPage { display: none; }
+#weaponsPage { display: none; }
+#weaponInfoPage { display: none; }
+#hatsPage { display: none; }
+#hatInfoPage { display: none; }
+#uploadPage { display: none; }
+#verifyPage { display: none; }
+#siteFooter { display: none; }
+</style>
+</head>
+
+<body>
+
+<!-- Wrapper for web site -->
+<div id="container">
+
+
+<!-- Banner for site --> 
+<header id="top"><h1 id="headerTitle"> Collection Catalogue </h1></header>
+
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+<h2>Sign In</h2>
+
+
+<form id="loginForm">
+  <div class="container">
+    <label for="uname"><b>Username</b></label>
+    <input type="text" placeholder="Enter Username" id="uname" required>
+
+    <label for="psw"><b>Password</b></label>
+    <input type="password" placeholder="Enter Password" id="psw" required>
+        
+    <button type="submit">Login</button>
+    <label>
+      <input type="checkbox" checked="checked" name="remember"> Remember me
+     <span class="psw">Forgot <a href="#">password?</a></span>
+	</label>
+	</div>
+</form>
+</div>
+
+
+<!-- PROFILE PAGE -->
+<div id="cataloguePage">
+<div class="profile-wrapper">
+
+<div class="profile-top-row">
+<div class="blurb-box">
+	<p><strong>About Me</strong></p>
+	<p>Notable Game Accomplishments</p>
+	<p>etc., etc.</p>
+	</div>
+
+<div class="profile-right-col">
+<div class="profile-pic-placeholder">X</div>
+
+<!-- ACTION BUTTONS -->
+<div class="profile-action-row">
+<button type="button" onclick="logout()" class="small-btn logout-btn">Logout</button>
+<div class="notifs-wrapper">
+<button type="button" onclick="toggleNotifs(event)" class="small-btn notifs-btn">Notifs</button>
+
+
+<!-- NOTIFICATION DROPDOWN -->
+<div id="notifsDropdown" class="notifs-dropdown">
+<div class="notifs-header">Notifications</div>
+<div class="notifs-item">
+<div>
+	<p><strong>User123</strong> followed you</p>
+	<span class="notifs-time">2 hours ago</span>
+</div>
+<span class="unread-dot"></span>
+</div>
+<div class="notifs-item">
+
+<div>
+	<p>New <strong>Mount</strong> added to catalogue</p>
+	<span class="notifs-time">Yesterday</span>
+</div>
+<span class="unread-dot"></span>
+</div>
+<div class="notifs-item">
+
+<div>
+	<p><strong>User123</strong> liked your Weapons set</p>
+	<span class="notifs-time">3 days ago</span>
+</div>
+<span class="unread-dot"></span>
+</div>
+
+<div class="notifs-footer" onclick="markAllRead()">Mark all as read</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+
+<!-- CATEGORY LIST -->
+
+<div class="category-list">
+<button type="button" class="category-stat-btn" onclick="openCategory('Mounts')">
+	<span class="category-label">Mounts</span>
+	<span id="mountsCount" class="category-count">0 / 10</span>
+	</button>
+
+<button type="button" class="category-stat-btn" onclick="openWeaponPage()">
+	<span class="category-label">Weapons</span>
+	<span id="weaponsCount" class="category-count">0 / 10</span>
+	</button>
+
+<button type="button" class="category-stat-btn" onclick="openHatsPage()">
+	<span class="category-label">Hats</span>
+	<span id="hatsCount" class="category-count">0 / 10</span>
+	</button>
+
+</div>
+</div>
+</div>
+
+<!-- MOUNTS COLLECTION-->
+
+<div id="mountsPage">
+<div class="collection-wrapper">
+<div class="collection-top-bar">
+<div class="collection-action-row">
+	<button type="button" onclick="backToProfile()" class="small-btn back-btn">Back</button>
+	<button type="button" onclick="openUploadPage('Mounts')" class="small-btn upload-btn">Upload</button>
+	</div>
+	<span id="mountsCounter" class="collection-counter">0 / 10 Owned</span>
+</div>
+
+
+<!-- MOUNTS GRID -->
+<div class="items-grid">
+<button type="button" class="item-box" onclick="toggleOwned(this)">Felpup
+<img src="Pictures/felpupicon.png" alt="Felpup">
+<span class="info-btn" onclick="event.stopPropagation(); openInfoPage('Felpup');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleOwned(this)">Jellybrain
+<img src="Pictures/jellybrainicon.png" alt="Jellybrain">
+<span class="info-btn" onclick="event.stopPropagation(); openInfoPage('Jellybrain');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleOwned(this)">Belbird
+<img src="Pictures/belbirdicon.png" alt="Belbird">
+<span class="info-btn" onclick="event.stopPropagation(); openInfoPage('Belbird');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleOwned(this)">Crimson Horse
+<img src="Pictures/crimsonhorseicon.png" alt="Crimson Horse">
+<span class="info-btn" onclick="event.stopPropagation(); openInfoPage('Crimson Horse');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleOwned(this)">Goat Horse
+<img src="Pictures/goathorseicon.png" alt="Goat Horse">
+<span class="info-btn" onclick="event.stopPropagation(); openInfoPage('Goat Horse');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleOwned(this)">Crocoshark
+<img src="Pictures/crocosharkicon.png" alt="Crocoshark">
+<span class="info-btn" onclick="event.stopPropagation(); openInfoPage('Crocoshark');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleOwned(this)">Frost Wolf
+<img src="Pictures/frostwolficon.png" alt="Frost Wolf">
+<span class="info-btn" onclick="event.stopPropagation(); openInfoPage('Frost Wolf');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleOwned(this)">Giant Turtle
+<img src="Pictures/giantturtleicon.png" alt="Giant Turtle">
+<span class="info-btn" onclick="event.stopPropagation(); openInfoPage('Giant Turtle');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleOwned(this)">Iron Hippo
+<img src="Pictures/ironhippoicon.png" alt="Iron Hippo">
+<span class="info-btn" onclick="event.stopPropagation(); openInfoPage('Iron Hippo');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleOwned(this)">GearGrinder
+<img src="Pictures/GearGrindericon.png" alt="GearGrinder">
+<span class="info-btn" onclick="event.stopPropagation(); openInfoPage('GearGrinder');">Info</span></button>
+</div>
+</div>
+</div>
+
+
+
+<!-- MOUNTS INFO PAGE -->
+<div id="infoPage">
+<div class="collection-wrapper">
+<div class="collection-top-bar">
+<button type="button" onclick="backToMounts()" class="small-btn back-btn">Back</button>
+</div>
+
+<h2 id="infoTitle">Mount Info</h2>
+<div class="info-image-row">
+
+<!-- left image -->
+<img id="infoImage" src="" alt="Mount Image" class="side-image">
+<span id="infoCenterText">Mount Image</span>
+
+<!-- right image -->
+<img id="infoImageRight" src="" alt="Mount Image" class="side-image">
+</div>
+
+<div id="infoText" class="scroll-box"></div>
+</div>
+</div>
+
+
+
+
+
+
+<!-- WEAPONS COLLECTION -->
+<div id="weaponPage">
+<div class="collection-wrapper">
+<div class="collection-top-bar">
+<div class="collection-action-row">
+	<button type="button" onclick="backToProfile()" class="small-btn back-btn">Back</button>
+	<button type="button" onclick="openUploadPage('Weapons')" class="small-btn upload-btn">Upload</button>
+	</div>
+	<span id="weaponsCounter" class="collection-counter">0 / 10 Owned</span>
+</div>
+
+
+<div class="items-grid">
+<button type="button" class="item-box" onclick="toggleWeaponOwned(this)">Weapon 1
+<span class="info-btn" onclick="event.stopPropagation(); openWeaponInfoPage('Weapon 1');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleWeaponOwned(this)">Weapon 2
+<span class="info-btn" onclick="event.stopPropagation(); openWeaponInfoPage('Weapon 2');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleWeaponOwned(this)">Weapon 3
+<span class="info-btn" onclick="event.stopPropagation(); openWeaponInfoPage('Weapon 3');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleWeaponOwned(this)">Weapon 4
+<span class="info-btn" onclick="event.stopPropagation(); openWeaponInfoPage('Weapon 4');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleWeaponOwned(this)">Weapon 5
+<span class="info-btn" onclick="event.stopPropagation(); openWeaponInfoPage('Weapon 5');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleWeaponOwned(this)">Weapon 6
+<span class="info-btn" onclick="event.stopPropagation(); openWeaponInfoPage('Weapon 6');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleWeaponOwned(this)">Weapon 7
+<span class="info-btn" onclick="event.stopPropagation(); openWeaponInfoPage('Weapon 7');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleWeaponOwned(this)">Weapon 8
+<span class="info-btn" onclick="event.stopPropagation(); openWeaponInfoPage('Weapon 8');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleWeaponOwned(this)">Weapon 9
+<span class="info-btn" onclick="event.stopPropagation(); openWeaponInfoPage('Weapon 9');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleWeaponOwned(this)">Weapon 10
+<span class="info-btn" onclick="event.stopPropagation(); openWeaponInfoPage('Weapon 10');">Info</span></button>
+</div>
+</div>
+</div>
+
+
+<!-- WEAPON INFO PAGE -->
+<div id="weaponInfoPage">
+<div class="collection-wrapper">
+<div class="collection-top-bar">
+<button type="button" onclick="backToWeapons()" class="small-btn back-btn">Back</button>
+</div>
+
+<h2 id="weaponInfoTitle">Weapon Info</h2>
+<div class="info-image-row">
+
+<!-- left image -->
+<img id="weaponInfoImage" src="" alt="Weapon Image" class="side-image">
+<span id="weaponCenterText">Weapon Image</span>
+
+<img id="weaponInfoImageRight" src="" alt="Weapon Image" class="side-image">
+</div>
+
+<div id="weaponInfoText" class="scroll-box"></div>
+</div>
+</div>
+
+
+
+
+<!-- HATS COLLECTION -->
+<div id="hatsPage">
+<div class="collection-wrapper">
+<div class="collection-top-bar">
+<div class="collection-action-row">
+	<button type="button" onclick="backToProfile()" class="small-btn back-btn">Back</button>
+	<button type="button" onclick="openUploadPage('Hats')" class="small-btn upload-btn">Upload</button>
+	</div>
+	<span id="hatsCounter" class="collection-counter">0 / 10 Owned</span>
+</div>
+
+<div class="items-grid">
+<button type="button" class="item-box" onclick="toggleHatOwned(this)">Hat 1
+<span class="info-btn" onclick="event.stopPropagation(); openHatInfoPage('Hat 1');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleHatOwned(this)">Hat 2
+<span class="info-btn" onclick="event.stopPropagation(); openHatInfoPage('Hat 2');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleHatOwned(this)">Hat 3
+<span class="info-btn" onclick="event.stopPropagation(); openHatInfoPage('Hat 3');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleHatOwned(this)">Hat 4
+<span class="info-btn" onclick="event.stopPropagation(); openHatInfoPage('Hat 4');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleHatOwned(this)">Hat 5
+<span class="info-btn" onclick="event.stopPropagation(); openHatInfoPage('Hat 5');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleHatOwned(this)">Hat 6
+<span class="info-btn" onclick="event.stopPropagation(); openHatInfoPage('Hat 6');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleHatOwned(this)">Hat 7
+<span class="info-btn" onclick="event.stopPropagation(); openHatInfoPage('Hat 7');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleHatOwned(this)">Hat 8
+<span class="info-btn" onclick="event.stopPropagation(); openHatInfoPage('Hat 8');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleHatOwned(this)">Hat 9
+<span class="info-btn" onclick="event.stopPropagation(); openHatInfoPage('Hat 9');">Info</span></button>
+<button type="button" class="item-box" onclick="toggleHatOwned(this)">Hat 10
+<span class="info-btn" onclick="event.stopPropagation(); openHatInfoPage('Hat 10');">Info</span></button>
+</div>
+</div>
+</div>
+
+
+<!-- HATS INFO PAGE -->
+<div id="hatInfoPage">
+<div class="collection-wrapper">
+<div class="collection-top-bar">
+<button type="button" onclick="backToHats()" class="small-btn back-btn">Back</button>
+</div>
+
+<h2 id="hatInfoTitle">Hat Info</h2>
+<div class="info-image-row">
+
+<!-- left image -->
+<img id="hatInfoImage" src="" alt="Hat Image" class="side-image">
+<span id="hatCenterText">Hat Image</span>
+
+<img id="hatInfoImageRight" src="" alt="Hat Image" class="side-image">
+</div>
+
+<div id="hatInfoText" class="scroll-box"></div>
+</div>
+</div>
+
+
+
+<!-- UPLOAD PAGE -->
+<div id="uploadPage">
+<div class="collection-wrapper">
+<div class="collection-top-bar">
+<div class="collection-action-row">
+	<button type="button" onclick="backFromUpload()" class="small-btn back-btn">Back</button>
+</div>
+	<span id="uploadCategoryLabel" class="collection-counter">Upload</span>
+</div>
+
+<div class="upload-stack">
+	<label for="uploadFileInput" class="upload-preview-box" title="Choose an image">
+	<span id="uploadPreviewX" class="upload-x-placeholder">X</span>
+	<img id="uploadPreviewImg" src="" alt="Uploaded preview" class="upload-preview-img">
+	</label>
+	<input type="file" id="uploadFileInput" accept="image/*" onchange="previewUploadImage(this)" hidden>
+	
+	<textarea id="uploadDescription" class="upload-text-box" placeholder="Enter details or notes..."></textarea>
+	<button type="button" onclick="submitUpload()" class="upload-submit-box">Submit Upload</button>
+</div>
+</div>
+</div>
+
+
+<!-- VERIFY PAGE -->
+<div id="verifyPage">
+<div class="collection-wrapper">
+<div class="collection-top-bar">
+<div class="collection-action-row">
+	<button type="button" onclick="backToUploadFromVerify()" class="small-btn back-btn">Back</button>
+</div>
+	<span id="verifyCategoryLabel" class="collection-counter">Verify</span>
+</div>
+
+<div class="upload-stack">
+<div class="upload-preview-box">
+	<span id="verifyPreviewX" class="upload-x-placeholder">X</span>
+	<img id="verifyPreviewImg" src="" alt="Verify preview" class="upload-preview-img">
+</div>
+
+<div id="verifyTextBox" class="verify-text-box">
+</div>
+
+<div class="verify-action-row">
+	<button type="button" onclick="backToUploadFromVerify()" class="verify-edit-btn">Edit</button>
+	<button type="button" onclick="confirmVerifiedUpload()" class="upload-submit-box verify-confirm-btn">Verify &amp; Save</button>
+</div>
+</div>
+</div>
+</div>
+
+
+
+
+
+
+<!-- FOOTER -->
+<footer id="siteFooter">
+	<button type="button" onclick="goToProfile()" class="footer-home-btn">Profile</button>
+</footer>
+
+
+
+
+
+
+<!--JAVASCRIPT -->
+<script>
+function setFooterVisible(show) {
+	var footer = document.getElementById("siteFooter");
+	if (!footer) return;
+	footer.style.display = show ? "flex" : "none";
+	}
+	
+	
+document.addEventListener("DOMContentLoaded", function() {
+	document.getElementById("loginPage").style.display = "block";
+	document.getElementById("cataloguePage").style.display = "none";
+	document.getElementById("mountsPage").style.display = "none";
+	setFooterVisible(false);
+	document.getElementById("headerTitle").innerText = "Collection Catalogue";
+	
+	//LOGIN FORM
+	document.getElementById("loginForm").addEventListener("submit", function(event) {
+	event.preventDefault();
+	var user = document.getElementById("uname").value;
+	var pass = document.getElementById("psw").value;
+	
+	if (user === "admin" && pass === "1234") {
+	document.getElementById("loginPage").style.display = "none";
+	document.getElementById("cataloguePage").style.display = "block";
+	setFooterVisible(false);
+	document.getElementById("headerTitle").innerText = "Collection Catalogue";
+	} 
+	else {
+	alert("Incorrect username or password!");
+	}
+	});
+	});
+	
+	
+	//LOGOUT
+	function logout() {
+	document.getElementById("cataloguePage").style.display = "none";
+	document.getElementById("mountsPage").style.display = "none";
+	document.getElementById("infoPage").style.display = "none";
+	document.getElementById("weaponPage").style.display = "none";
+	document.getElementById("weaponInfoPage").style.display = "none";
+	document.getElementById("hatsPage").style.display = "none";
+	document.getElementById("hatInfoPage").style.display = "none";
+	document.getElementById("uploadPage").style.display = "none";
+	document.getElementById("verifyPage").style.display = "none";
+	setFooterVisible(false);
+	document.getElementById("loginPage").style.display = "block";
+	document.getElementById("headerTitle").innerText = "Collection Catalogue";
+	document.getElementById("notifsDropdown").style.display = "none";
+	document.getElementById("loginForm").reset();
+	}
+	
+	function openInfoPage(mountName) {
+	document.getElementById("mountsPage").style.display = "none";
+	document.getElementById("infoPage").style.display = "block";
+	setFooterVisible(true);
+	document.getElementById("headerTitle").innerText = mountName +" Info";
+	document.getElementById("infoTitle").innerText = mountName;
+	
+	var customText = "";
+	var imagePath = "";
+	var imagePathRight = "";
+	
+	//Mount 1
+	if (mountName === "Felpup") {
+	customText = "Obtained by completing achievements in the Hellfire Citadel raid. Siege: Might need two people, since you basically gotta be in two places at once to defend the cannons. Might be easier on normal. Iron Reaver: no adds spawned on mythic, do it on normal. Kormrok: just kill it. Council: Kill them within 10 seconds of each other, loot is on Dia. Essentially just kill it.";
+	imagePath = "Pictures/felpupicon.png";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Mount 2
+	else if (mountName === "Jellybrain") {
+	customText = "Enter Halls of Origination and follow the path through the dungeon until you get to the elevator room. Head north from the elevator room and take the staircase on the right to reach the Stellar Refraction Device. Your group can now proceed towards the Lightlocked Platform that is pathing back and forth across the bridge. To hop on it, stand slightly below the top of the stairs and click the platform when it gets close to you. In the last room you'll find The Hivemind, along with five purple spots on the ground for players to stand in and channel. Once everyone is channeling at the same time, you will receive The Hivemind in your bags! Congrats!";
+	imagePath = "Pictures/jellybrainicon.png";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Mount 3
+	else if (mountName === "Belbird") {
+	customText = "Put your Mount 3 text here.";
+	imagePath = "Pictures/belbirdicon.png";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Mount 4
+	else if (mountName === "Crimson Horse") {
+	customText = "Put your Mount 4 text here.";
+	imagePath = "Pictures/crimsonhorseicon.png";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Mount 5
+	else if (mountName === "Goat Horse") {
+	customText = "Put your Mount 5 text here.";
+	imagePath = "Pictures/goathorseicon.png";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Mount 6
+	else if (mountName === "Crocoshark") {
+	customText = "Put your Mount 6 text here.";
+	imagePath = "Pictures/crocosharkicon.png";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Mount 7
+	else if (mountName === "Frost Wolf") {
+	customText = "Put your Mount 7 text here.";
+	imagePath = "Pictures/frostwolficon.png";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Mount 8
+	else if (mountName === "Giant Turtle") {
+	customText = "Put your Mount 8 text here.";
+	imagePath = "Pictures/giantturtleicon.png";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Mount 9
+	else if (mountName === "Iron Hippo") {
+	customText = "Put your Mount 9 text here.";
+	imagePath = "Pictures/ironhippoicon.png";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Mount 10
+	else if (mountName === "GearGrinder") {
+	customText = "Put your Mount 10 text here.";
+	imagePath = "Pictures/GearGrindericon.png";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	document.getElementById("infoText").innerHTML = customText;
+	document.getElementById("infoImage").src = imagePath;
+	document.getElementById("infoImageRight").src = imagePathRight;
+	}
+	
+	function backToMounts() {
+	document.getElementById("infoPage").style.display = "none";
+	document.getElementById("mountsPage").style.display = "block";
+	setFooterVisible(true);
+	document.getElementById("headerTitle").innerText = "Mounts";
+	}
+	
+	function openCategory(categoryName) {
+	if (categoryName === "Mounts") {
+	document.getElementById("cataloguePage").style.display = "none";
+	document.getElementById("mountsPage").style.display = "block";
+	setFooterVisible(true);
+	document.getElementById("headerTitle").innerText = "Mounts";
+	document.getElementById("notifsDropdown").style.display = "none";
+	} else {
+	alert("Opening " + categoryName + " collection!");
+	}
+	}
+	
+	function backToProfile() {
+	document.getElementById("mountsPage").style.display = "none";
+	document.getElementById("weaponPage").style.display = "none";
+	document.getElementById("hatsPage").style.display = "none";
+	document.getElementById("cataloguePage").style.display = "block";
+	setFooterVisible(false);
+	document.getElementById("headerTitle").innerText = "Profile";
+	}
+	
+	function toggleOwned(box) {
+	box.classList.toggle("owned");
+	
+	var ownedTotal = document.querySelectorAll("#mountsPage .item-box.owned").length;
+	document.getElementById("mountsCounter").innerText = ownedTotal + " / 10 Owned";
+	document.getElementById("mountsCount").innerText = ownedTotal + " / 10";
+	}
+	
+	function toggleNotifs(event) {
+	event.stopPropagation();
+	var dropdown = document.getElementById("notifsDropdown");
+	dropdown.style.display = (dropdown.style.display === "block") ? "none" : "block";
+	}
+	
+	function markAllRead(){
+	var dots = document.querySelectorAll(".unread-dot");
+	dots.forEach(function(dot) {
+	dot.style.display = "none";
+	});
+	
+	var boldItems = document.querySelectorAll(".notifs-item strong");
+	boldItems.forEach(function(item) {
+	item.style.fontWeight = "normal";
+	});
+	}
+	
+	window.addEventListener("click", function(event) {
+	var dropdown = document.getElementById("notifsDropdown");
+	if (dropdown && !event.target.closest(".notifs-wrapper")) {
+		dropdown.style.display = "none";
+		}
+	});
+	
+	
+	//WEAPONS
+		function openWeaponInfoPage(weaponName) {
+	document.getElementById("weaponPage").style.display = "none";
+	document.getElementById("weaponInfoPage").style.display = "block";
+	setFooterVisible(true);
+	document.getElementById("headerTitle").innerText = weaponName +" Info";
+	document.getElementById("weaponInfoTitle").innerText = weaponName;
+	
+	var customText = "";
+	var imagePath = "";
+	var imagePathRight = "";
+	
+	//Weapon 1
+	if (weaponName === "Weapon 1") {
+	customText = "Put your Weapon 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.ut your Mount 1 text here.";
+	imagePath = "placeholder1.jpg";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Weapon 2
+	else if (weaponName === "Weapon 2") {
+	customText = "Put your Weapon 2 text here.";
+	imagePath = "placeholder1.jpg";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Weapon 3
+	else if (weaponName === "Weapon 3") {
+	customText = "Put your Weapon 3 text here.";
+	imagePath = "placeholder1.jpg";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Weapon 4
+	else if (weaponName === "Weapon 4") {
+	customText = "Put your Weapon 4 text here.";
+	imagePath = "placeholder1.jpg";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Weapon 5
+	else if (weaponName === "Weapon 5") {
+	customText = "Put your Weapon 5 text here.";
+	imagePath = "placeholder1.jpg";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Weapon 6
+	else if (weaponName === "Weapon 6") {
+	customText = "Put your Weapon 6 text here.";
+	imagePath = "placeholder1.jpg";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Weapon 7
+	else if (weaponName === "Weapon 7") {
+	customText = "Put your Weapon 7 text here.";
+	imagePath = "placeholder1.jpg";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Weapon 8
+	else if (weaponName === "Weapon 8") {
+	customText = "Put your Weapon 8 text here.";
+	imagePath = "placeholder1.jpg";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Weapon 9
+	else if (weaponName === "Weapon 9") {
+	customText = "Put your Weapon 9 text here.";
+	imagePath = "placeholder1.jpg";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Weapon 10
+	else if (weaponName === "Weapon 10") {
+	customText = "Put your Weapon 10 text here.";
+	imagePath = "placeholder1.jpg";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	document.getElementById("weaponInfoText").innerHTML = customText;
+	document.getElementById("weaponInfoImage").src = imagePath;
+	document.getElementById("weaponInfoImageRight").src = imagePathRight;
+	}
+	
+	function backToWeapons() {
+	document.getElementById("weaponInfoPage").style.display = "none";
+	document.getElementById("weaponPage").style.display = "block";
+	setFooterVisible(true);
+	document.getElementById("headerTitle").innerText = "Weapons";
+	}
+	
+	function toggleWeaponOwned(box) {
+	box.classList.toggle("owned");
+	
+	var ownedTotal = document.querySelectorAll("#weaponPage .item-box.owned").length;
+	document.getElementById("weaponsCounter").innerText = ownedTotal + " / 10 Owned";
+	document.getElementById("weaponsCount").innerText = ownedTotal + " / 10";
+	}
+	
+	function openWeaponPage() {
+	document.getElementById("cataloguePage").style.display = "none";
+	document.getElementById("weaponPage").style.display = "block";
+	setFooterVisible(true);
+	document.getElementById("headerTitle").innerText = "Weapons";
+	document.getElementById("notifsDropdown").style.display = "none";
+	}
+	
+	
+	//HATS
+	function openHatInfoPage(hatName) {
+	document.getElementById("hatsPage").style.display = "none";
+	document.getElementById("hatInfoPage").style.display = "block";
+	setFooterVisible(true);
+	document.getElementById("headerTitle").innerText = hatName + " Info";
+	document.getElementById("hatInfoTitle").innerText = hatName;
+	
+	var customText = "";
+	var imagePath = "";
+	var imagePathRight = "";
+	
+	//Hat 1
+	if (hatName === "Hat 1") {
+	customText = "Put your Hat 1 text here";
+	imagePath = "placeholder1.jpg";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Hat 2
+	else if (hatName === "Hat 2") {
+	customText = "Put your Hat 2 text here";
+	imagePath = "placeholder1.jpg";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Hat 3
+	else if (hatName === "Hat 3") {
+	customText = "Put your Hat 3 text here";
+	imagePath = "placeholder1.jpg";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Hat 4
+	else if (hatName === "Hat 4") {
+	customText = "Put your Hat 4 text here";
+	imagePath = "placeholder1.jpg";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Hat 5
+	else if (hatName === "Hat 5") {
+	customText = "Put your Hat 5 text here";
+	imagePath = "placeholder1.jpg";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Hat 6
+	else if (hatName === "Hat 6") {
+	customText = "Put your Hat 6 text here";
+	imagePath = "placeholder1.jpg";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Hat 7
+	else if (hatName === "Hat 7") {
+	customText = "Put your Hat 7 text here";
+	imagePath = "placeholder1.jpg";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Hat 8
+	else if (hatName === "Hat 8") {
+	customText = "Put your Hat 8 text here";
+	imagePath = "placeholder1.jpg";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Hat 9
+	else if (hatName === "Hat 9") {
+	customText = "Put your Hat 9 text here";
+	imagePath = "placeholder1.jpg";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	//Hat 10
+	else if (hatName === "Hat 10") {
+	customText = "Put your Hat 10 text here";
+	imagePath = "placeholder1.jpg";
+	imagePathRight = "placeholder2.jpg";
+	}
+	
+	
+	document.getElementById("hatInfoText").innerHTML = customText;
+	document.getElementById("hatInfoImage").src = imagePath;
+	document.getElementById("hatInfoImageRight").src = imagePathRight;
+	}
+	
+	function backToHats() {
+	document.getElementById("hatInfoPage").style.display = "none";
+	document.getElementById("hatsPage").style.display = "block";
+	setFooterVisible(true);
+	document.getElementById("headerTitle").innerText = "Hats";
+	}
+	
+	function toggleHatOwned(box) {
+	box.classList.toggle("owned");
+	
+	var ownedTotal = document.querySelectorAll("#hatsPage .item-box.owned").length;
+	document.getElementById("hatsCounter").innerText = ownedTotal + " / 10 Owned";
+	document.getElementById("hatsCount").innerText = ownedTotal + " / 10";
+	}
+	
+	function openHatsPage() {
+	document.getElementById("cataloguePage").style.display = "none";
+	document.getElementById("hatsPage").style.display = "block";
+	setFooterVisible(true);
+	document.getElementById("headerTitle").innerText = "Hats";
+	document.getElementById("notifsDropdown").style.display = "none";
+	}
+	
+	
+	//UPLOAD PAGE
+	var currentUploadSource = "Mounts";
+	var currentUploadPageId = "mountsPage";
+	
+	function openUploadPage(categoryName) {
+	currentUploadSource = categoryName;
+	
+	if (categoryName === "Mounts") {
+	currentUploadPageId = "mountsPage";
+	} else if (categoryName === "Weapons") {
+	currentUploadPageId = "weaponPage";
+	} else if (categoryName === "Hats") {
+	currentUploadPageId = "hatsPage";
+	}
+	
+	document.getElementById("mountsPage").style.display = "none";
+	document.getElementById("weaponPage").style.display = "none";
+	document.getElementById("hatsPage").style.display = "none";
+	document.getElementById("uploadPage").style.display = "block";
+	setFooterVisible(true);
+	document.getElementById("headerTitle").innerText = "Upload " + categoryName;
+	document.getElementById("uploadCategoryLabel").innerText = categoryName + " Upload";
+	}
+	
+	function backFromUpload() {
+	document.getElementById("uploadPage").style.display = "none";
+	document.getElementById(currentUploadPageId).style.display = "block";
+	setFooterVisible(true);
+	document.getElementById("headerTitle").innerText = currentUploadSource;
+	}
+	
+	function previewUploadImage(input) {
+	var file = input.files && input.files[0];
+	var img = document.getElementById("uploadPreviewImg");
+	var xPlaceholder = document.getElementById("uploadPreviewX");
+	
+	if (!file) return;
+	
+	var reader = new FileReader();
+	reader.onload = function(e) {
+	img.src = e.target.result;
+	img.style.display = "block";
+	xPlaceholder.style.display = "none";
+	};
+	reader.readAsDataURL(file);
+	}
+	
+	function submitUpload() {
+	var notes = document.getElementById("uploadDescription").value.trim();
+	var uploadImg = document.getElementById("uploadPreviewImg");
+	var verifyImg = document.getElementById("verifyPreviewImg");
+	var verifyX = document.getElementById("verifyPreviewX");
+
+	if (uploadImg.src && uploadImg.style.display === "block") {
+	verifyImg.src = uploadImg.src;
+	verifyImg.style.display = "block";
+	verifyX.style.display = "none";
+	} else {
+	verifyImg.src = "";
+	verifyImg.style.display = "none";
+	verifyX.style.display = "block";
+	}
+	
+	document.getElementById("verifyTextBox").innerText = notes || "No notes entered.";
+	document.getElementById("verifyCategoryLabel").innerText = "Verify " + currentUploadSource;
+	document.getElementById("headerTitle").innerText = "Verify " + currentUploadSource;
+	document.getElementById("uploadPage").style.display = "none";
+	document.getElementById("verifyPage").style.display = "block";
+	setFooterVisible(true);
+	}
+	
+	function backToUploadFromVerify() {
+	document.getElementById("verifyPage").style.display = "none";
+	document.getElementById("uploadPage").style.display = "block";
+	document.getElementById("headerTitle").innerText = "Upload " + currentUploadSource;
+	setFooterVisible(true);
+	}
+	
+	function confirmVerifiedUpload() {
+	var notes = document.getElementById("verifyTextBox").innerText;
+	alert("Verified and saved to " + currentUploadSource + ": " + notes);
+	
+	document.getElementById("uploadFileInput").value = "";
+	document.getElementById("uploadPreviewImg").src  = "";
+	document.getElementById("uploadPreviewImg").style.display = "none";
+	document.getElementById("uploadPreviewX").style.display = "block";
+	document.getElementById("uploadDescription").value = "";
+	document.getElementById("verifyPreviewImg").src = "";
+	document.getElementById("verifyPreviewImg").style.display = "none";
+	document.getElementById("verifyPreviewX").style.display = "block";
+	document.getElementById("verifyTextBox").innerText = "";
+	document.getElementById("verifyPage").style.display = "none";
+	document.getElementById(currentUploadPageId).style.display = "block";
+	document.getElementById("headerTitle").innerText = currentUploadSource;
+	setFooterVisible(true);
+	}
+	
+	
+	
+	function goToProfile() {
+	document.getElementById("loginPage").style.display = "none";
+	document.getElementById("mountsPage").style.display = "none";
+	document.getElementById("infoPage").style.display = "none";
+	document.getElementById("weaponPage").style.display = "none";
+	document.getElementById("weaponInfoPage").style.display = "none";
+	document.getElementById("hatsPage").style.display = "none";
+	document.getElementById("hatInfoPage").style.display = "none";
+	document.getElementById("uploadPage").style.display = "none";
+	document.getElementById("verifyPage").style.display = "none";
+	document.getElementById("notifsDropdown").style.display = "none";
+	
+	document.getElementById("cataloguePage").style.display = "block";
+	setFooterVisible(false);
+	document.getElementById("headerTitle").innerText = "Profile";
+	}
+	</script>
+	
+</body>
+</html>
